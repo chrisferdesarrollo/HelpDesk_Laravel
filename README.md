@@ -1,67 +1,231 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎫 HelpDesk - Sistema de Gestión de Tickets
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de mesa de ayuda (HelpDesk) desarrollado con Laravel para gestionar tickets de soporte técnico, asignación de tareas y seguimiento de incidencias.
 
-## About Laravel
+## 📋 Características
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- ✅ Gestión completa de tickets de soporte
+- 👥 Sistema de roles y permisos (Admin, Técnico, Cliente)
+- 📊 Dashboard con estadísticas y métricas
+- 🔔 Sistema de notificaciones
+- 📝 Historial de acciones (logs)
+- 🏷️ Categorías y prioridades personalizables
+- 🔍 Búsqueda y filtrado avanzado
+- 📎 Adjuntar archivos a los tickets
+- 💬 Sistema de comentarios y respuestas
+- 📧 Notificaciones por email
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tecnologías
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** Laravel 11.x
+- **Frontend:** Laravel Breeze + Blade
+- **Base de datos:** MySQL 8.0
+- **Servidor local:** Laragon
+- **Control de versiones:** Git
 
-## Learning Laravel
+## 📦 Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP >= 8.2
+- Composer
+- MySQL >= 8.0
+- Node.js >= 18.x
+- NPM o Yarn
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🚀 Instalación
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clonar el repositorio
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/tu-usuario/helpdesk.git
+cd helpdesk
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 2. Instalar dependencias de PHP
 
-### Premium Partners
+```bash
+composer install
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### 3. Instalar dependencias de Node.js
 
-## Contributing
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Configurar variables de entorno
 
-## Code of Conduct
+```bash
+# Copiar archivo de ejemplo
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Generar clave de aplicación
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 5. Configurar base de datos
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Edita el archivo `.env` con tus credenciales:
 
-## License
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=helpdesk_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# HelpDesk_Laravel
+### 6. Crear la base de datos
+
+```sql
+CREATE DATABASE helpdesk_laravel;
+```
+
+### 7. Ejecutar migraciones
+
+```bash
+php artisan migrate
+```
+
+### 8. Poblar base de datos (opcional)
+
+```bash
+php artisan db:seed
+```
+
+### 9. Compilar assets
+
+```bash
+# Desarrollo
+npm run dev
+
+# Producción
+npm run build
+```
+
+### 10. Iniciar servidor de desarrollo
+
+```bash
+php artisan serve
+```
+
+Accede a: **http://127.0.0.1:8000**
+
+## 📊 Estructura de la Base de Datos
+
+### Tablas principales
+
+- **users** - Usuarios del sistema
+- **roles** - Roles (Admin, Técnico, Cliente)
+- **tickets** - Tickets de soporte
+- **categories** - Categorías de tickets
+- **priorities** - Niveles de prioridad
+- **statuses** - Estados de los tickets
+- **comments** - Comentarios en los tickets
+- **attachments** - Archivos adjuntos
+- **logs** - Historial de acciones
+- **notifications** - Notificaciones del sistema
+
+## 👤 Usuarios de Prueba
+
+Después de ejecutar los seeders:
+
+| Rol | Email | Password |
+|-----|-------|----------|
+| Admin | admin@helpdesk.com | password |
+| Técnico | tecnico@helpdesk.com | password |
+| Cliente | cliente@helpdesk.com | password |
+
+## 🎯 Uso
+
+### Crear un ticket
+
+1. Inicia sesión como cliente
+2. Ve a "Nuevo Ticket"
+3. Completa el formulario
+4. Adjunta archivos si es necesario
+5. Envía el ticket
+
+### Gestionar tickets (Técnico/Admin)
+
+1. Inicia sesión
+2. Ve al dashboard
+3. Visualiza tickets pendientes
+4. Asigna, actualiza estado o responde
+5. Cierra el ticket cuando esté resuelto
+
+## 📁 Estructura del Proyecto
+
+```
+helpdesk/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   ├── Models/
+│   └── Services/
+├── database/
+│   ├── migrations/
+│   ├── seeders/
+│   └── factories/
+├── resources/
+│   ├── views/
+│   ├── css/
+│   └── js/
+├── routes/
+│   ├── web.php
+│   └── api.php
+└── public/
+```
+
+## 🔧 Comandos Útiles
+
+```bash
+# Limpiar caché
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+
+# Refrescar base de datos
+php artisan migrate:fresh --seed
+
+# Crear nuevo controlador
+php artisan make:controller NombreController
+
+# Crear nuevo modelo con migración
+php artisan make:model NombreModelo -m
+
+# Ver rutas
+php artisan route:list
+
+# Ejecutar tests
+php artisan test
+```
+
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📝 Licencia
+
+Este proyecto está bajo la licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## 👨‍💻 Autor
+
+**Fernando Chrisostomo**
+- GitHub: [@tu-usuario](https://github.com/tu-usuario)
+- Email: ferch@example.com
+
+## 🙏 Agradecimientos
+
+- Laravel Framework
+- Laragon
+- Comunidad de desarrolladores
+
+---
+
+⭐ Si este proyecto te fue útil, considera darle una estrella en GitHub!
